@@ -1,4 +1,4 @@
-﻿using ConsoleApp1;
+﻿using TodoManagerKonstantin;
 
 namespace TodoManager_Simple
 {
@@ -8,8 +8,9 @@ namespace TodoManager_Simple
 
         static void Main(string[] args)
         {
-            TodoStorage storage = new TodoStorage();
-            TodoService service = new TodoService(storage);
+            FileStorage fileStorage = new FileStorage("todos.json");
+            TodoService service = new TodoService(fileStorage);
+
             while (true)
             {
                 Menu();
@@ -56,7 +57,7 @@ namespace TodoManager_Simple
 
             Console.WriteLine();
             Console.Write("Избор: ");
-            string choice = Console.ReadLine();
+        
         }
 
         private static void DeleteTodo(TodoService service)

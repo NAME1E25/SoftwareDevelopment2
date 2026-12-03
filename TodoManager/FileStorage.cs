@@ -1,7 +1,7 @@
 ﻿
 using System.Text.Json;
 
-namespace ConsoleApp1
+namespace TodoManagerKonstantin
 {
     internal class FileStorage
     {

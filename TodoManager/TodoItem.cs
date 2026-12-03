@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
-namespace ConsoleApp1
+namespace TodoManagerKonstantin
 {
     internal class TodoItem
     {
@@ -12,7 +13,9 @@ namespace ConsoleApp1
         private DateTime dueDate;
         private bool isCompleted;
 
+        [JsonInclude]
         public int Id { get; private set; }
+
         public string Title
         {
             get
@@ -42,6 +45,8 @@ namespace ConsoleApp1
                 dueDate = value;
             }
         }
+
+        [JsonInclude]
         public bool IsCompleted
         {
             get
@@ -53,6 +58,8 @@ namespace ConsoleApp1
                 isCompleted = value;
             }
         }
+
+        public TodoItem() { }
 
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {

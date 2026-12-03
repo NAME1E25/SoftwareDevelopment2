@@ -4,15 +4,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConsoleApp1
+namespace TodoManagerKonstantin
 {
     internal class TodoService
     {
-        private readonly TodoStorage storage;
+        //private readonly Lis<TodoItem> todos = new List<TodoItem>();
+        //private static int nextId = 1;
 
-        public TodoService(TodoStorage storage)
+        private readonly TodoStorage storage;
+        private readonly FileStorage fileStorage;
+
+        public TodoService(FileStorage file)
         {
-            this.storage = storage;
+            fileStorage = file;
+            this.storage = fileStorage.Load();
         }
 
         public IReadOnlyList<TodoItem> GetAll()
@@ -25,6 +30,8 @@ namespace ConsoleApp1
             TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
             storage.Todos.Add(todoItem);
             storage.NextId++;
+
+            fileStorage.Save(storage);
         }
 
         public TodoItem FindById(int id)
@@ -48,6 +55,8 @@ namespace ConsoleApp1
                 throw new ArgumentException("Няма задача с такова ID");
 
             todo.Completed();
+
+            fileStorage.Save(storage);
         }
 
         public void Delete(int id)
@@ -58,7 +67,7 @@ namespace ConsoleApp1
                 throw new ArgumentException("Няма задача с такова ID");
 
             storage.Todos.Remove(todo);
-
+            fileStorage.Save(storage);
         }
     }
 }
